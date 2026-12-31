@@ -3,430 +3,357 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Michael Njenga Mukabi Portfolio</title>
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-  <!-- Font Awesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-  <!-- Swiper.js CSS -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css"/>
+  <meta name="theme-color" content="#0b1425">
+  <meta name="description" content="Michael Njenga Mukabi is a software engineer and CRM specialist building practical business systems with Python, Django, APIs and Microsoft Dynamics 365.">
+  <title>Michael Njenga Mukabi | Software Engineer & CRM Specialist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <style>
     :root {
-      --sidebar-bg: #212529;
-      --sidebar-width: 220px;
-      --accent: #00b894;
-      --main-bg: #2d3436;
-      --card-bg: #23272b;
-      --text: #fff;
-      --muted: #b2bec3;
+      --bg: #08111f;
+      --surface: #101d30;
+      --surface-2: #14243a;
+      --text: #edf4ff;
+      --muted: #a7b7cc;
+      --line: rgba(173, 196, 225, .15);
+      --accent: #57a6ff;
+      --accent-2: #71e0c0;
+      --max: 1160px;
+      --radius: 20px;
+      --shadow: 0 22px 60px rgba(0, 0, 0, .25);
     }
-    html, body {
-      height: 100%;
-      margin: 0;
-      padding: 0;
-      font-family: 'Poppins', sans-serif;
-      background: var(--main-bg);
-      color: var(--text);
-      overflow: hidden;
-    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
     body {
-      display: flex;
-      height: 100vh;
-    }
-    aside {
-      width: var(--sidebar-width);
-      background: var(--sidebar-bg);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding-top: 40px;
-      z-index: 2;
-      box-shadow: 2px 0 10px rgba(0,0,0,0.1);
-    }
-    .Links {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      width: 100%;
-    }
-    .Links li {
-      list-style: none;
-      padding: 18px 30px;
-      color: var(--muted);
-      font-size: 1.1rem;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      cursor: pointer;
-      border-left: 4px solid transparent;
-      transition: background 0.2s, color 0.2s, border-color 0.2s;
-    }
-    .Links li.activeLink, .Links li:hover {
-      background: rgba(0,184,148,0.08);
-      color: var(--accent);
-      border-left: 4px solid var(--accent);
-    }
-    .Links i {
-      min-width: 22px;
-      text-align: center;
-    }
-    main {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 100vh;
-      overflow: hidden;
-    }
-    .swiper {
-      width: 900px;
-      max-width: 98vw;
-      height: 600px;
-      max-height: 90vh;
-      border-radius: 18px;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.25);
-      background: transparent;
-    }
-    .swiper-slide {
-      background: var(--card-bg);
-      border-radius: 18px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: flex-start;
-      height: 100%;
-      padding: 40px 50px;
-      box-sizing: border-box;
-      overflow-y: auto;
-    }
-    .slideContent {
-      width: 100%;
-      max-width: 100%;
       margin: 0;
-      padding-top: 0;
-    }
-    .slideContent h1, .slideContent h2, .slideContent h3 {
-      color: var(--accent);
-      margin-top: 0;
-    }
-    .slideContent p, .slideContent ul, .slideContent li {
       color: var(--text);
-      font-size: 1.05rem;
+      background:
+        radial-gradient(circle at 85% 5%, rgba(49, 112, 190, .18), transparent 28rem),
+        radial-gradient(circle at 5% 35%, rgba(30, 145, 132, .10), transparent 24rem),
+        var(--bg);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.7;
     }
-    .slideContent ul {
-      padding-left: 18px;
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--accent-2); outline-offset: 3px;
     }
-    .slideContent li {
-      margin-bottom: 6px;
+    img { max-width: 100%; display: block; }
+    .container { width: min(var(--max), calc(100% - 44px)); margin: 0 auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(8, 17, 31, .88);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(16px);
     }
-    .skills {
-      margin: 18px 0 28px 0;
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font: 800 1rem "Manrope", sans-serif; letter-spacing: -.03em; white-space: nowrap; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: 25px; }
+    .nav-links a { color: var(--muted); font-size: .92rem; font-weight: 600; transition: color .2s; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links .nav-cta { color: #071321; background: var(--accent-2); padding: 10px 16px; border-radius: 999px; }
+    .menu-toggle { display: none; color: var(--text); background: transparent; border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; font-size: 1rem; }
+    .hero { padding: 100px 0 82px; }
+    .hero-grid { display: grid; grid-template-columns: 1.35fr .65fr; align-items: center; gap: 60px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--accent-2); font-size: .78rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .eyebrow:before { content: ""; width: 26px; height: 1px; background: currentColor; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: "Manrope", sans-serif; line-height: 1.2; }
+    h1 { max-width: 760px; margin: 20px 0; font-size: clamp(2.6rem, 6vw, 5rem); letter-spacing: -.065em; }
+    h1 .highlight { color: var(--accent); }
+    .hero-copy { max-width: 680px; color: var(--muted); font-size: 1.12rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 13px 19px; border-radius: 12px; font-weight: 700; border: 1px solid transparent; transition: transform .2s, background .2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--accent); color: #061323; }
+    .btn-secondary { border-color: var(--line); color: var(--text); background: rgba(255,255,255,.025); }
+    .hero-photo-wrap { justify-self: end; position: relative; width: min(340px, 100%); }
+    .hero-photo-wrap:before { content: ""; position: absolute; inset: 18px -18px -18px 18px; border: 1px solid rgba(87,166,255,.55); border-radius: 28px; }
+    .hero-photo { position: relative; width: 100%; aspect-ratio: 4 / 4.5; object-fit: cover; object-position: center; border-radius: 26px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow); }
+    .photo-note { position: absolute; left: -25px; bottom: 24px; padding: 12px 16px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); font-size: .83rem; font-weight: 700; }
+    .photo-note i { color: var(--accent-2); margin-right: 7px; }
+    .quick-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 62px; }
+    .fact { padding: 18px 20px; border: 1px solid var(--line); border-radius: 15px; background: rgba(16,29,48,.62); }
+    .fact strong { display: block; font: 800 1.3rem "Manrope", sans-serif; }
+    .fact span { color: var(--muted); font-size: .86rem; }
+    section { padding: 78px 0; }
+    .section-head { max-width: 690px; margin-bottom: 34px; }
+    .section-head h2 { margin: 12px 0; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.05em; }
+    .section-head p { color: var(--muted); margin-bottom: 0; }
+    .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 28px; }
+    .panel { padding: 28px; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(145deg, rgba(20,36,58,.9), rgba(13,26,43,.9)); }
+    .panel p { color: var(--muted); }
+    .panel p:last-child { margin-bottom: 0; }
+    .strength-list { display: grid; gap: 13px; }
+    .strength { display: flex; align-items: flex-start; gap: 13px; }
+    .strength i { width: 35px; height: 35px; flex: 0 0 35px; display: grid; place-items: center; color: var(--accent-2); background: rgba(113,224,192,.1); border-radius: 10px; margin-top: 2px; }
+    .strength strong { display: block; margin-bottom: 2px; }
+    .strength span { color: var(--muted); font-size: .91rem; }
+    .skill-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .skill-card { padding: 23px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+    .skill-card i { color: var(--accent); font-size: 1.25rem; }
+    .skill-card h3 { margin: 13px 0 8px; font-size: 1.05rem; }
+    .skill-card p { color: var(--muted); font-size: .91rem; margin: 0; }
+    .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .project { display: flex; flex-direction: column; padding: 25px; min-height: 270px; border-radius: 18px; border: 1px solid var(--line); background: linear-gradient(150deg, rgba(20,36,58,.92), rgba(12,24,40,.96)); transition: transform .2s, border-color .2s; }
+    .project:hover { transform: translateY(-4px); border-color: rgba(87,166,255,.55); }
+    .project-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .project-icon { display: grid; place-items: center; width: 43px; height: 43px; border-radius: 12px; color: var(--accent-2); background: rgba(113,224,192,.1); font-size: 1.1rem; }
+    .project-type { color: var(--muted); font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .project h3 { font-size: 1.28rem; margin-bottom: 9px; }
+    .project p { color: var(--muted); font-size: .94rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin: auto 0 18px; padding-top: 8px; }
+    .tags span { padding: 5px 9px; color: #c7d8ed; border: 1px solid var(--line); border-radius: 999px; font-size: .73rem; }
+    .project-link { display: inline-flex; align-items: center; gap: 8px; color: var(--accent-2); font-weight: 700; font-size: .9rem; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .service { padding: 23px; border: 1px solid var(--line); border-radius: 16px; background: rgba(16,29,48,.72); }
+    .service i { color: var(--accent); font-size: 1.25rem; }
+    .service h3 { margin: 14px 0 8px; font-size: 1.05rem; }
+    .service p { color: var(--muted); font-size: .9rem; margin: 0; }
+    .contact-box { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; padding: 34px; border-radius: 24px; border: 1px solid var(--line); background: linear-gradient(130deg, rgba(20,36,58,.96), rgba(10,23,39,.96)); }
+    .contact-box h2 { font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -.05em; margin: 12px 0; }
+    .contact-box p { color: var(--muted); }
+    .contact-links { display: grid; gap: 13px; align-content: center; }
+    .contact-link { display: flex; align-items: center; gap: 13px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 13px; color: var(--muted); overflow-wrap: anywhere; }
+    .contact-link i { color: var(--accent-2); width: 20px; text-align: center; }
+    .contact-link:hover { color: var(--text); border-color: rgba(113,224,192,.45); }
+    footer { padding: 26px 0 36px; color: var(--muted); border-top: 1px solid var(--line); font-size: .86rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .footer-social { display: flex; gap: 16px; }
+    .footer-social a:hover { color: var(--accent-2); }
+    @media (max-width: 850px) {
+      .hero { padding-top: 72px; }
+      .hero-grid { grid-template-columns: 1fr .62fr; gap: 30px; }
+      .skill-grid, .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid, .contact-box { grid-template-columns: 1fr; }
     }
-    .skill-row {
-      display: flex;
-      align-items: center;
-      margin-bottom: 10px;
+    @media (max-width: 650px) {
+      .container { width: min(100% - 32px, var(--max)); }
+      .nav { min-height: 66px; }
+      .menu-toggle { display: inline-flex; }
+      .nav-links { display: none; position: absolute; top: 65px; left: 0; right: 0; padding: 16px; background: #0b1728; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 0; }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px 10px; }
+      .nav-links .nav-cta { text-align: center; margin-top: 8px; }
+      .hero { padding: 58px 0 50px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-photo-wrap { justify-self: center; width: min(260px, 78%); margin: 12px 18px 8px 0; }
+      h1 { font-size: clamp(2.5rem, 12vw, 4rem); }
+      .hero-copy { font-size: 1rem; }
+      .quick-facts { grid-template-columns: 1fr; margin-top: 38px; }
+      section { padding: 58px 0; }
+      .skill-grid, .services-grid, .project-grid { grid-template-columns: 1fr; }
+      .panel, .project, .contact-box { padding: 22px; }
+      .contact-link { font-size: .9rem; }
     }
-    .skill-label {
-      width: 160px;
-      font-weight: 600;
-      color: var(--muted);
-      font-size: 1rem;
-    }
-    .skill-bar {
-      flex: 1;
-      height: 12px;
-      background: #353b48;
-      border-radius: 8px;
-      margin-left: 10px;
-      position: relative;
-      overflow: hidden;
-    }
-    .skill-bar-fill {
-      height: 100%;
-      background: var(--accent);
-      border-radius: 8px;
-      transition: width 1s;
-    }
-    .projects {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      margin-top: 18px;
-    }
-    .project-card {
-      background: #23272b;
-      border-radius: 12px;
-      padding: 18px 16px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-      color: var(--text);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .project-card h3 {
-      margin: 0 0 4px 0;
-      color: var(--accent);
-      font-size: 1.1rem;
-    }
-    .project-card a {
-      color: var(--accent);
-      text-decoration: underline;
-      font-size: 0.98rem;
-    }
-    .contact-info {
-      margin-bottom: 18px;
-    }
-    .contact-info p {
-      margin: 6px 0;
-      color: var(--text);
-    }
-    .contact-info i {
-      color: var(--accent);
-      margin-right: 8px;
-    }
-    .contact-form input, .contact-form textarea {
-      width: 100%;
-      padding: 10px;
-      margin-bottom: 12px;
-      border: none;
-      border-radius: 6px;
-      background: #353b48;
-      color: var(--text);
-      font-size: 1rem;
-      resize: none;
-    }
-    .contact-form button {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 10px 28px;
-      border-radius: 6px;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-    .contact-form button:hover {
-      background: #009e74;
-    }
-    @media (max-width: 1100px) {
-      .swiper {
-        width: 98vw;
-        height: 90vh;
-      }
-      .swiper-slide {
-        padding: 20px 5vw;
-      }
-    }
-    @media (max-width: 700px) {
-      aside {
-        width: 60px;
-        padding-top: 10px;
-      }
-      .Links li {
-        padding: 12px 8px;
-        font-size: 1.1rem;
-        justify-content: center;
-      }
-      .Links li span {
-        display: none;
-      }
-      .swiper {
-        width: 100vw;
-        height: 100vh;
-        border-radius: 0;
-      }
-      .swiper-slide {
-        padding: 10px 2vw;
-      }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
   </style>
 </head>
 <body>
-  <aside>
-    <ul class="Links">
-      <li class="activeLink" onclick="Navigate(0)"><i class="fa-solid fa-house"></i> <span>Home</span></li>
-      <li onclick="Navigate(1)"><i class="fa-solid fa-user"></i> <span>About Me</span></li>
-      <li onclick="Navigate(2)"><i class="fa-solid fa-pen-ruler"></i> <span>Services</span></li>
-      <li onclick="Navigate(3)"><i class="fa-solid fa-images"></i> <span>Gallery</span></li>
-      <li onclick="Navigate(4)"><i class="fa-solid fa-comments"></i> <span>Contact Me</span></li>
-    </ul>
-  </aside>
+  <header class="topbar">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home">MICHAEL <span>MUKABI</span></a>
+      <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#services">What I do</a>
+        <a class="nav-cta" href="#contact">Let's talk <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      </div>
+    </nav>
+  </header>
+
   <main>
-    <div class="swiper">
-      <div class="swiper-wrapper">
-        <!-- Home -->
-        <div class="swiper-slide">
-          <div class="slideContent">
-            <div style="display:flex;align-items:center;gap:30px;margin-bottom:20px;">
-              <img src="Mikey Prof.png" alt="Michael Njenga Mukabi" style="width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--accent);box-shadow:0 4px 15px rgba(0,184,148,0.3);">
-              <div>
-                <h1>Hi! I'm Michael Njenga Mukabi,<br><span style="font-size:1.3rem;color:var(--accent);font-weight:600;">CRM Specialist & Python Developer</span></h1>
-                <p style="margin-top:10px;color:var(--muted);">
-                  📞 +254710671768 | 📧 mukabim.mm@gmail.com<br>
-                  🔗 <a href="https://www.linkedin.com/in/michaelmukabi/" target="_blank" style="color:var(--accent);">linkedin.com/in/michaelmukabi</a>
-                </p>
-              </div>
-            </div>
-            <p style="margin-top:18px;max-width:500px;">
-              Tech-driven CRM Specialist, Python developer, and systems innovator with 7+ years’ experience in CRM implementation, business process optimization, and custom tech solutions. Proven ability to build and scale software systems that solve real problems — including legal automation and wireless billing — with minimal resources.
-            </p>
-            <div style="margin-top:28px;">
-              <button class="contact-form button" onclick="Navigate(4)" style="margin-right:10px;">Contact Me</button>
-              <button class="contact-form button" onclick="Navigate(1)">About Me</button>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="eyebrow">Software engineering · Business systems · CRM</span>
+            <h1>Building software that makes <span class="highlight">work work better.</span></h1>
+            <p class="hero-copy">I'm Michael Njenga Mukabi, a software engineer and CRM specialist with 7+ years of experience turning business needs into practical digital systems. I work across Python and Django development, integrations, workflow automation and Microsoft Dynamics 365.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#projects">Explore my work <i class="fa-solid fa-arrow-right"></i></a>
+              <a class="btn btn-secondary" href="mailto:mukabim.mm@gmail.com">Get in touch <i class="fa-regular fa-envelope"></i></a>
             </div>
           </div>
-        </div>
-        <!-- About Me -->
-        <div class="swiper-slide">
-          <div class="slideContent">
-            <h2>About Me</h2>
-            <p>
-              Passionate about transforming workflows through automation, data, and human-centered design. Strong blend of enterprise software knowledge and startup execution.
-            </p>
-            <div class="skills">
-              <div class="skill-row"><span class="skill-label">CRM</span><div class="skill-bar"><div class="skill-bar-fill" style="width: 95%"></div></div></div>
-              <div class="skill-row"><span class="skill-label">Python</span><div class="skill-bar"><div class="skill-bar-fill" style="width: 92%"></div></div></div>
-              <div class="skill-row"><span class="skill-label">JavaScript</span><div class="skill-bar"><div class="skill-bar-fill" style="width: 85%"></div></div></div>
-              <div class="skill-row"><span class="skill-label">SQL/PostgreSQL</span><div class="skill-bar"><div class="skill-bar-fill" style="width: 80%"></div></div></div>
-              <div class="skill-row"><span class="skill-label">React</span><div class="skill-bar"><div class="skill-bar-fill" style="width: 75%"></div></div></div>
-              <div class="skill-row"><span class="skill-label">Design & Media</span><div class="skill-bar"><div class="skill-bar-fill" style="width: 70%"></div></div></div>
-            </div>
-            <ul>
-              <li><strong>CRM:</strong> Microsoft Dynamics 365, Customer Service, Power Platform</li>
-              <li><strong>Programming:</strong> Python, JavaScript, HTML5, CSS3, React</li>
-              <li><strong>Databases:</strong> SQL, PostgreSQL, MongoDB, Microsoft Access</li>
-              <li><strong>Tools & Platforms:</strong> Git, MikroTik API, OCR, Canva, ChatGPT, Vyond</li>
-              <li><strong>Design & Media:</strong> Adobe Photoshop, Illustrator, CorelDRAW</li>
-              <li><strong>Soft Skills:</strong> Leadership, Team Training, Problem Solving, Client Support</li>
-            </ul>
+          <div class="hero-photo-wrap">
+            <img class="hero-photo" src="Mikey%20Prof.png" alt="Portrait of Michael Njenga Mukabi" onerror="this.style.display='none'">
+            <div class="photo-note"><i class="fa-solid fa-code"></i> Building practical solutions</div>
           </div>
         </div>
-        <!-- Services -->
-        <div class="swiper-slide">
-          <div class="slideContent">
-            <h2>Services</h2>
-            <div class="projects">
-              <div class="project-card">
-                <h3><i class="fa-solid fa-pen-ruler"></i> LegalTech Automation</h3>
-                <p>Automating legal document processing for Kenyan advocates, saving hours of manual work and integrating with M-Pesa for seamless payments.</p>
-              </div>
-              <div class="project-card">
-                <h3><i class="fa-solid fa-wifi"></i> Network Automation</h3>
-                <p>Automated WiFi billing and user management using Python, MikroTik API, and M-Pesa integration, deployed in live transport hubs.</p>
-              </div>
-              <div class="project-card">
-                <h3><i class="fa-solid fa-database"></i> Database Design</h3>
-                <p>Designing and optimizing SQL, PostgreSQL, and MongoDB databases for scalable business solutions.</p>
-              </div>
-              <div class="project-card">
-                <h3><i class="fa-solid fa-code"></i> Custom Software</h3>
-                <p>Building and scaling custom software systems for business process optimization and automation.</p>
-              </div>
-              <div class="project-card">
-                <h3><i class="fa-solid fa-users"></i> CRM Implementation</h3>
-                <p>Implementing and customizing Microsoft Dynamics 365 and Power Platform for enterprise and SMB clients.</p>
-              </div>
-              <div class="project-card">
-                <h3><i class="fa-solid fa-chalkboard-user"></i> Training & Support</h3>
-                <p>Team training, client support, and leadership for successful technology adoption and workflow transformation.</p>
-              </div>
-            </div>
-          </div>
+        <div class="quick-facts" aria-label="Professional highlights">
+          <div class="fact"><strong>7+ years</strong><span>Software and CRM experience</span></div>
+          <div class="fact"><strong>Python · Django</strong><span>Backend and business applications</span></div>
+          <div class="fact"><strong>End-to-end</strong><span>Build, integrate, deploy and support</span></div>
         </div>
-        <!-- Gallery -->
-        <div class="swiper-slide">
-          <div class="slideContent">
-            <h2>Gallery / Projects</h2>
-            <div class="projects">
-              <div class="project-card">
-                <h3>Tenthlining (2024–Present)</h3>
-                <p>Founder & Developer – <a href="https://tenthlining.com" target="_blank">tenthlining.com</a></p>
-                <p>LegalTech SaaS | Python, OCR, PDF, Web Deployment | Mpesa Integration</p>
-                <p>Built an automated tool that transforms how Kenyan advocates process appeal documents. Supports large PDFs (up to 5000+ pages), saves hours of manual work, and integrates with M-Pesa. Led branding, marketing, customer onboarding, and outreach — currently targeting 10,000+ advocates.</p>
-              </div>
-              <div class="project-card">
-                <h3>Airrumi WiFi Billing System (2023–Present)</h3>
-                <p>Builder – Network Automation | Python + MikroTik API + M-Pesa Integration</p>
-                <p>Developed an automated hotspot system that bills and disconnects users based on data/time. Supports real-time payments using M-Pesa STK Push; deployed in a live transport hub.</p>
-                <p><a href="https://www.airrumi.online" target="_blank" style="color:var(--accent);">🔗 www.airrumi.online</a></p>
-              </div>
-              <div class="project-card">
-                <h3>NachuPay - Water Utility Management System</h3>
-                <p>Full water utility management system for a church-owned community water provider</p>
-                <p>Built a comprehensive water utility management system with secure OTP authentication and complete water utility management capabilities for community water providers.</p>
-                <p><a href="https://wellforlife.pythonanywhere.com/" target="_blank" style="color:var(--accent);">🔗 wellforlife.pythonanywhere.com</a></p>
-              </div>
-              <div class="project-card">
-                <h3>SomaPro - School Management System</h3>
-                <p>A comprehensive school management system</p>
-                <p>Developed a full-featured school management system designed to streamline educational institution operations, including student management, academic tracking, and administrative functions.</p>
-                <p><a href="https://somapro.co.ke" target="_blank" style="color:var(--accent);">🔗 somapro.co.ke</a></p>
-              </div>
-              <div class="project-card">
-                <h3>Eartship - Hospitality Website</h3>
-                <p>Modern hospitality website for a holiday and accommodation business</p>
-                <p>Created a contemporary hospitality website featuring modern design and user-friendly booking experience for a holiday and accommodation business.</p>
-                <p><a href="https://eartship.co.ke" target="_blank" style="color:var(--accent);">🔗 eartship.co.ke</a></p>
-              </div>
-            </div>
-          </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">A little about me</span>
+          <h2>Technology grounded in real business problems.</h2>
+          <p>I enjoy working where software, operations and people meet — understanding a process, identifying friction and building a system that makes the work clearer and more reliable.</p>
         </div>
-        <!-- Contact Me -->
-        <div class="swiper-slide">
-          <div class="slideContent">
-            <h2>Contact Me</h2>
-            <div class="contact-info">
-              <p><i class="fa-solid fa-phone"></i> +254710671768</p>
-              <p><i class="fa-regular fa-envelope"></i> mukabim.mm@gmail.com</p>
-              <p><i class="fa-brands fa-linkedin"></i> <a href="https://www.linkedin.com/in/michaelmukabi/" target="_blank">linkedin.com/in/michaelmukabi</a></p>
-              <p><i class="fa-solid fa-globe"></i> <a href="https://tenthlining.com" target="_blank">tenthlining.com</a></p>
-              <p><i class="fa-solid fa-wifi"></i> <a href="https://www.somapro.co.ke" target="_blank">www.somapro.co.ke</a></p>
-            </div>
-            <form class="contact-form" action="https://formspree.io/f/xayzqjqr" method="POST">
-              <input type="text" name="name" placeholder="Name" required>
-              <input type="email" name="email" placeholder="Email" required>
-              <textarea name="message" rows="4" placeholder="Type your message here..." required></textarea>
-              <button type="submit">Send</button>
-            </form>
+        <div class="about-grid">
+          <div class="panel">
+            <h3>My approach</h3>
+            <p>My experience combines custom software development with CRM implementation, integrations, user training and technical support. I have worked on solutions for legal services, education, water utilities and network services.</p>
+            <p>I value maintainable systems, clear data structures, useful automation and software that can be operated by the people it is built to serve.</p>
+          </div>
+          <div class="panel strength-list">
+            <div class="strength"><i class="fa-solid fa-diagram-project"></i><div><strong>Understand the workflow</strong><span>Translate operational needs into requirements and practical system design.</span></div></div>
+            <div class="strength"><i class="fa-solid fa-code"></i><div><strong>Build and integrate</strong><span>Develop backend applications, APIs, databases and payment integrations.</span></div></div>
+            <div class="strength"><i class="fa-solid fa-people-group"></i><div><strong>Support adoption</strong><span>Help teams use technology through training, documentation and support.</span></div></div>
           </div>
         </div>
       </div>
-    </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Technical toolkit</span>
+          <h2>Skills I put to work.</h2>
+          <p>A practical mix of development, data, integration and business-platform skills.</p>
+        </div>
+        <div class="skill-grid">
+          <article class="skill-card"><i class="fa-brands fa-python"></i><h3>Backend development</h3><p>Python, Django, REST APIs, application architecture, authentication and business logic.</p></article>
+          <article class="skill-card"><i class="fa-solid fa-database"></i><h3>Databases</h3><p>Relational database design, SQL, PostgreSQL, data modelling and reporting.</p></article>
+          <article class="skill-card"><i class="fa-solid fa-cloud-arrow-up"></i><h3>Deployment & operations</h3><p>Git, Linux-based deployment, application configuration, troubleshooting and maintenance.</p></article>
+          <article class="skill-card"><i class="fa-solid fa-plug"></i><h3>Integrations</h3><p>REST APIs, M-Pesa Daraja, SMS workflows and third-party service integrations.</p></article>
+          <article class="skill-card"><i class="fa-solid fa-users-gear"></i><h3>CRM & automation</h3><p>Microsoft Dynamics 365 Customer Service, CRM customisation and Power Platform.</p></article>
+          <article class="skill-card"><i class="fa-solid fa-laptop-code"></i><h3>Web technologies</h3><p>HTML, CSS, JavaScript and responsive web interfaces.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Selected work</span>
+          <h2>Projects built to solve real problems.</h2>
+          <p>A selection of products and systems I've helped design, build and deliver.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project">
+            <div class="project-top"><span class="project-icon"><i class="fa-solid fa-scale-balanced"></i></span><span class="project-type">Legal technology · SaaS</span></div>
+            <h3>Tenthlining</h3>
+            <p>A legal document formatting tool for advocates. Users upload appeal PDFs and receive court-ready documents with line numbering and page numbering, with M-Pesa payments integrated into the workflow.</p>
+            <div class="tags"><span>Python</span><span>Django</span><span>PDF processing</span><span>M-Pesa</span></div>
+            <a class="project-link" href="https://tenthlining.com" target="_blank" rel="noopener noreferrer">Visit Tenthlining <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </article>
+          <article class="project">
+            <div class="project-top"><span class="project-icon"><i class="fa-solid fa-school"></i></span><span class="project-type">Education · SaaS</span></div>
+            <h3>SomaPro</h3>
+            <p>A school management platform designed to bring student information, academic administration and day-to-day school operations into one system.</p>
+            <div class="tags"><span>Python</span><span>Django</span><span>School systems</span><span>Payments</span></div>
+            <a class="project-link" href="https://somapro.co.ke" target="_blank" rel="noopener noreferrer">Visit SomaPro <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </article>
+          <article class="project">
+            <div class="project-top"><span class="project-icon"><i class="fa-solid fa-faucet-drip"></i></span><span class="project-type">Utilities · Management system</span></div>
+            <h3>MajiMIS & NachuPay</h3>
+            <p>MajiMIS supports water utility operations including customer records, billing, payments, meter readings, statements and reporting. NachuPay provides a customer-facing mobile channel for account and payment interactions.</p>
+            <div class="tags"><span>Python</span><span>Django</span><span>PostgreSQL</span><span>SMS</span></div>
+            <a class="project-link" href="https://wellforlife.pythonanywhere.com/" target="_blank" rel="noopener noreferrer">View Well For Life system <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </article>
+          <article class="project">
+            <div class="project-top"><span class="project-icon"><i class="fa-solid fa-wifi"></i></span><span class="project-type">Network automation</span></div>
+            <h3>AirRumi WiFi Billing</h3>
+            <p>A hotspot billing and user-management solution using automated access control, time or data-based packages, MikroTik integration and M-Pesa payment workflows.</p>
+            <div class="tags"><span>Python</span><span>MikroTik API</span><span>M-Pesa</span><span>Automation</span></div>
+            <a class="project-link" href="https://www.airrumi.online" target="_blank" rel="noopener noreferrer">Visit AirRumi <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </article>
+          <article class="project">
+            <div class="project-top"><span class="project-icon"><i class="fa-solid fa-cash-register"></i></span><span class="project-type">Business application · POS</span></div>
+            <h3>Bustani Bar POS</h3>
+            <p>A point-of-sale application built to support sales and day-to-day operations for a hospitality business.</p>
+            <div class="tags"><span>Python</span><span>Django</span><span>POS</span></div>
+          </article>
+          <article class="project">
+            <div class="project-top"><span class="project-icon"><i class="fa-solid fa-house"></i></span><span class="project-type">Hospitality · Web</span></div>
+            <h3>Timau Earthship</h3>
+            <p>A hospitality website for a holiday and accommodation business, presenting the destination and its guest experience online.</p>
+            <div class="tags"><span>Web development</span><span>Responsive design</span></div>
+            <a class="project-link" href="https://eartship.co.ke" target="_blank" rel="noopener noreferrer">Visit website <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">How I can contribute</span>
+          <h2>From an idea to a working system.</h2>
+          <p>I can contribute across the software delivery lifecycle, from understanding a business process to implementation and ongoing support.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service"><i class="fa-solid fa-laptop-code"></i><h3>Custom software development</h3><p>Backend applications and business systems built around operational requirements.</p></article>
+          <article class="service"><i class="fa-solid fa-arrows-rotate"></i><h3>API & payment integration</h3><p>Connect applications to payment providers, messaging services and external platforms.</p></article>
+          <article class="service"><i class="fa-solid fa-headset"></i><h3>CRM implementation</h3><p>Configure and improve customer-service workflows using Microsoft Dynamics 365 and Power Platform.</p></article>
+          <article class="service"><i class="fa-solid fa-database"></i><h3>Database & reporting</h3><p>Structure business data and build useful operational reporting capabilities.</p></article>
+          <article class="service"><i class="fa-solid fa-rocket"></i><h3>Deployment & maintenance</h3><p>Deploy applications, troubleshoot issues and improve reliability over time.</p></article>
+          <article class="service"><i class="fa-solid fa-chalkboard-user"></i><h3>Training & user support</h3><p>Help teams understand, adopt and confidently use the systems they depend on.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <span class="eyebrow">Get in touch</span>
+            <h2>Have a problem worth solving?</h2>
+            <p>I'm open to software engineering, backend development, CRM and business systems opportunities, as well as meaningful technology collaborations.</p>
+            <a class="btn btn-primary" href="mailto:mukabim.mm@gmail.com">Email me <i class="fa-solid fa-paper-plane"></i></a>
+          </div>
+          <div class="contact-links">
+            <a class="contact-link" href="mailto:mukabim.mm@gmail.com"><i class="fa-regular fa-envelope"></i> mukabim.mm@gmail.com</a>
+            <a class="contact-link" href="tel:+254710671768"><i class="fa-solid fa-phone"></i> +254 710 671 768</a>
+            <a class="contact-link" href="https://www.linkedin.com/in/michaelmukabi/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i> LinkedIn profile</a>
+            <a class="contact-link" href="https://github.com/mukabim" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub profile</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
-  <!-- Swiper.js -->
-  <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year">2027</span> Michael Njenga Mukabi. Built with purpose.</span>
+      <div class="footer-social">
+        <a href="https://www.linkedin.com/in/michaelmukabi/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https://github.com/mukabim" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="mailto:mukabim.mm@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+
   <script>
-    var swiper = new Swiper('.swiper', {
-      effect: 'cube',
-      grabCursor: false,
-      allowTouchMove: false,
-      cubeEffect: {
-        shadow: true,
-        slideShadows: true,
-        shadowOffset: 20,
-        shadowScale: 0.94,
-      },
-      speed: 900,
-      mousewheel: true,
+    const menuButton = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    menuButton.addEventListener('click', function () {
+      const isOpen = navLinks.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+      menuButton.innerHTML = isOpen ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
     });
-    function Navigate(indx) {
-      // Sidebar active state
-      document.querySelectorAll('.Links li').forEach((li, i) => {
-        if (i === indx) li.classList.add('activeLink');
-        else li.classList.remove('activeLink');
+    navLinks.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        navLinks.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.innerHTML = '<i class="fa-solid fa-bars"></i>';
       });
-      swiper.slideTo(indx, 900, true);
-    }
-    // Keyboard navigation (optional)
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'ArrowRight') {
-        Navigate(Math.min(swiper.activeIndex + 1, 4));
-      } else if (e.key === 'ArrowLeft') {
-        Navigate(Math.max(swiper.activeIndex - 1, 0));
-      }
     });
+    document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
